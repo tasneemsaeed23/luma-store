@@ -1,30 +1,9 @@
-import { useState, useEffect } from "react";
-
 import ProductGrid from "../components/ProductGrid";
-import { getProducts } from "../services/productService";
+
+import useProducts from "../hooks/useProducts";
 
 function Home() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    async function fetchProducts() {
-      try {
-        setLoading(true);
-
-        const data = await getProducts();
-
-        setProducts(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchProducts();
-  }, []);
+  const { products, loading, error } = useProducts();
 
   return (
     <div className="home-page">
